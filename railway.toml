@@ -1,0 +1,27 @@
+[build]
+builder = "dockerfile"
+
+[[services]]
+name = "api"
+source = "."
+dockerfilePath = "apps/api/Dockerfile"
+
+[services.deploy]
+healthcheckPath = "/health"
+restartPolicyType = "ON_FAILURE"
+
+[[services]]
+name = "worker"
+source = "."
+dockerfilePath = "apps/worker/Dockerfile"
+
+[services.deploy]
+restartPolicyType = "ON_FAILURE"
+
+[[services]]
+name = "frontend"
+source = "apps/frontend"
+builder = "NIXPACKS"
+
+[services.deploy]
+startCommand = "npm run build && npx serve dist -p $PORT"
